@@ -195,6 +195,17 @@ figcaption { font: 400 12px/1.5 var(--mono); color: var(--muted); margin-top: 10
 .rows li > * { min-width: 0; }
 .rows .r { font: 400 13px/1.6 var(--mono); color: var(--muted); text-align: right; }
 .rows .r.hi { color: var(--blue); }
+.rows li.hd { padding: 8px 0; }
+.rows li.hd span { font: 400 11px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--blue); }
+.rows.crit li > span:first-child, b.dc { color: var(--peri-l); font-weight: 700; }
+.pugh td, .pugh th { text-align: center; }
+.pugh td:first-child, .pugh th:first-child { text-align: left; }
+.pugh td:nth-child(2) { font-weight: 400; color: var(--muted); }
+.pugh td:nth-child(4) { color: var(--fg); }
+.pugh td small { display: block; font: 400 11px/1.3 var(--mono); color: var(--muted); }
+.pugh tr.tot td { font-weight: 700; color: var(--fg); }
+.pugh .win { background: rgba(138,132,226,.12); color: var(--peri-l); }
+.flabel { font: 400 11px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--blue); margin: 18px 0 10px; }
 
 .chart { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 18px 18px 10px; }
 .chart svg { display: block; width: 100%; height: auto; }
@@ -305,7 +316,6 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
           <a href="#analysis" data-stage="analysis">Design Analysis</a>
           <a href="#solution" data-stage="solution">Design Solution</a>
           <a href="#prototype" data-stage="prototype">Prototype Iteration</a>
-          <a href="#testing" data-stage="testing">Testing &amp; Next Steps</a>
           <a href="#communication" data-stage="communication">Communication</a>
           <a href="#me" data-stage="me">About Me</a>
         </div>
@@ -470,7 +480,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
 
     <h2>Key learnings from research</h2>
     <div class="learn">
-      <div><b>Existing solutions are too expensive</b><p>The HQ100 is the only product that meets all of the client's functional needs: chin, mouth, sip, bite or button control, recoil absorption, and a self-stabilizing base. However, it costs nearly $3,000 and has more features than the camp needs.</p></div>
+      <div><b>Existing solutions are too expensive</b><p>The <a href="https://beadaptive.com/product/high-quad-shooting-mount/" target="_blank" rel="noopener">HQ100 High Quad Shooting Mount</a> by Be Adaptive is the only product that meets all of the client's functional needs: chin, mouth, sip, bite or button control, recoil absorption, and a self-stabilizing base. However, it costs nearly $3,000 and has more features than the camp needs.</p></div>
       <div><b>Current workarounds</b><p>Solenoid push-button actuators and sip-and-puff switches fire without a finger pull. Motorized pan-and-tilt mounts let players aim with a joystick or head array. Each is too costly or too narrow for every camper.</p></div>
       <div><b>Ability varies by person</b><p>Even within one diagnosis, function varies widely. Cerebral palsy's MACS scale runs from Level I (handles objects easily) to Level V (cannot handle objects). We must design for the motion a camper can reliably make.</p></div>
       <div><b>Low force is achievable</b><p>Commercial adaptive switches activate at about 10 g, 70 g, 100 g, and 156 g. Low-force interfaces can serve very different abilities.</p></div>
@@ -490,16 +500,27 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
     </table></div>
 
     <h2>Desired features &amp; functions</h2>
-    <ul class="feat">
-      <li>Detaches from the paintball marker and is modular</li>
-      <li>Lets campers fire with limited or no physical force, including campers with no hands or limbs</li>
-      <li>Stands and stabilizes on its own, holding the marker's weight</li>
-      <li>Lets campers aim and rotate the marker</li>
-      <li>Preserves the marker's existing safety features and prevents unintended firing</li>
-      <li>Is easy for staff to clean, adjust, and maintain</li>
-      <li>Contains no latex, since some campers are allergic</li>
-      <li>Uses Camp For All's purple and green where possible (requested as nice to have but nonessential)</li>
-    </ul>
+    <p>Functions are what the device must do. Features are qualities it must have.</p>
+    <div class="grid2">
+      <div>
+        <p class="flabel">Functions · what it does</p>
+        <ul class="feat" style="grid-template-columns:1fr">
+          <li>Lets campers fire with limited or no physical force, including campers with no hands or limbs</li>
+          <li>Stands and stabilizes on its own, holding the marker's weight</li>
+          <li>Lets campers aim and rotate the marker</li>
+          <li>Preserves the marker's existing safety features and prevents unintended firing</li>
+        </ul>
+      </div>
+      <div>
+        <p class="flabel">Features · what it has</p>
+        <ul class="feat" style="grid-template-columns:1fr">
+          <li>Detaches from the paintball marker and is modular</li>
+          <li>Is easy for staff to clean, adjust, and maintain</li>
+          <li>Contains no latex, since some campers are allergic</li>
+          <li>Uses Camp For All's purple and green where possible (requested as nice to have but nonessential)</li>
+        </ul>
+      </div>
+    </div>
 
     <h2>Design criteria</h2>
     <div class="tbl"><table>
@@ -526,7 +547,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
 
     <h2>Why the criteria matter</h2>
     <p>We developed seven criteria, three constraints and four objectives, from our client interview, research, and our visit to Camp For All. Constraints are requirements every acceptable design must meet. Objectives let us compare how well different designs perform. A pairwise comparison chart ranked the objectives.</p>
-    <ul class="rows">
+    <ul class="rows crit">
       <li><span>1 · Easy to use</span><span class="r hi">The point of the project is camper independence</span></li>
       <li><span>2 · Enduring</span><span class="r">Many campers use it many times a day</span></li>
       <li><span>3 · Economical</span><span class="r">Matters for a nonprofit, but slightly higher cost is fine for a better device</span></li>
@@ -538,14 +559,15 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
 
   <!-- DESIGN SOLUTION -->
   <div class="stage" id="s-solution">
-    <p class="eyebrow">Stage 03 · EDP 4–6</p>
+    <p class="eyebrow">Stage 03 · EDP 4–7</p>
     <h1>Design Solution</h1>
-    <p class="lede">From 77 partial ideas to one selected concept, then a detailed design ready to prototype.</p>
+    <p class="lede">From 77 partial ideas to one selected concept, then the refined prototype and how it tested.</p>
 
     <h2>EDP 4 · Brainstorming</h2>
     <div class="grid2">
       <figure><img src="img/blocks.jpg" alt="Hand-drawn design blocks: stand, axis, mount, trigger"><figcaption>We split the problem into design blocks before brainstorming.</figcaption></figure>
       <ul class="rows">
+        <li class="hd"><span>Feature (design block)</span><span>Function</span></li>
         <li><span>Stand</span><span class="r">Holds the marker's weight and keeps it level</span></li>
         <li><span>Mount</span><span class="r">Attaches directly to the marker</span></li>
         <li><span>Axis</span><span class="r">Rotates the marker so the camper can aim</span></li>
@@ -600,6 +622,19 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
       </svg>
     </div>
     <p class="cap">Top 6 of 10. Weights: ease of use 0.4 · durability 0.3 · cost 0.2 · maintenance 0.1</p>
+    <h3>Pugh scoring matrix</h3>
+    <div class="tbl pugh"><table>
+      <thead><tr><th>Criterion</th><th>Weight</th><th>Idea 5</th><th>Idea 8</th><th class="win">Idea 12</th><th class="win">Idea 14</th><th>Idea 17</th><th>Idea 22</th><th>Idea 23</th><th>Idea 25</th><th>Idea 26</th><th>Idea 30</th></tr></thead>
+      <tbody>
+        <tr><td>Easy to use</td><td>0.4</td><td>3<small>1.2</small></td><td>2<small>0.8</small></td><td class="win">4<small>1.6</small></td><td class="win">4<small>1.6</small></td><td>2<small>0.8</small></td><td>4<small>1.6</small></td><td>1<small>0.4</small></td><td>2<small>0.8</small></td><td>5<small>2.0</small></td><td>4<small>1.6</small></td></tr>
+        <tr><td>Enduring</td><td>0.3</td><td>3<small>0.9</small></td><td>3<small>0.9</small></td><td class="win">3<small>0.9</small></td><td class="win">3<small>0.9</small></td><td>3<small>0.9</small></td><td>2<small>0.6</small></td><td>2<small>0.6</small></td><td>2<small>0.6</small></td><td>2<small>0.6</small></td><td>2<small>0.6</small></td></tr>
+        <tr><td>Economical</td><td>0.2</td><td>3<small>0.6</small></td><td>2<small>0.4</small></td><td class="win">3<small>0.6</small></td><td class="win">3<small>0.6</small></td><td>2<small>0.4</small></td><td>3<small>0.6</small></td><td>3<small>0.6</small></td><td>2<small>0.4</small></td><td>1<small>0.2</small></td><td>2<small>0.4</small></td></tr>
+        <tr><td>Easy to maintain</td><td>0.1</td><td>4<small>0.4</small></td><td>4<small>0.4</small></td><td class="win">3<small>0.3</small></td><td class="win">3<small>0.3</small></td><td>3<small>0.3</small></td><td>2<small>0.2</small></td><td>3<small>0.3</small></td><td>2<small>0.2</small></td><td>2<small>0.2</small></td><td>2<small>0.2</small></td></tr>
+        <tr class="tot"><td>Total</td><td>1.0</td><td>3.1</td><td>2.5</td><td class="win">3.4</td><td class="win">3.4</td><td>2.4</td><td>3.0</td><td>1.9</td><td>2.0</td><td>3.0</td><td>2.8</td></tr>
+        <tr><td>Rank</td><td></td><td>3</td><td>7</td><td class="win">1</td><td class="win">1</td><td>8</td><td>4</td><td>10</td><td>9</td><td>4</td><td>6</td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap">Each idea was rated 1 to 5 on each objective (large number), then multiplied by the objective's weight (small number). The weighted scores add up to each idea's total. Ideas 12 and 14 tied for first at 3.4.</p>
     <div class="note" style="margin-top:20px"><b>Why Idea 12</b>Ideas 12 and 14 tied at 3.4, so we compared them directly on three points.</div>
     <ul class="rows" style="margin-top:12px">
       <li><span>Safety and misfire risk</span><span class="r">Idea 14 fired with the head, so natural head movement while scanning the field could fire it by accident</span></li>
@@ -611,6 +646,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
     <h2>EDP 6 · Concept design</h2>
     <p>Idea 12 combines stability, low-effort aiming, and an accessible trigger in four subsystems:</p>
     <ul class="rows" style="margin-bottom:24px">
+      <li class="hd"><span>Feature</span><span>Function</span></li>
       <li><span>Y-stand mount</span><span class="r">Cradles the marker without blocking its controls or hopper</span></li>
       <li><span>Stand</span><span class="r">Carries the marker's full weight, so the camper lifts nothing</span></li>
       <li><span>Elephant-method trigger</span><span class="r">A longer lever on the trigger that cuts the force needed to fire</span></li>
@@ -647,6 +683,86 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
       <a href="img/gantt.png" target="_blank" rel="noopener"><img src="img/gantt.png" alt="Gantt chart from October 19 to December 5, 2026: lo-fi prototyping (12 days), mid-fi build (10), foot axis development (12), hi-fi prototype (3), testing and safety (6), and manufacturing and final review (10), ending with the final design review on December 4"></a>
       <figcaption>Project timeline, October 19 to December 5. Tap to enlarge.</figcaption>
     </figure>
+
+    <h2>Refined prototype</h2>
+    <p>Each label names a <b class="dc">feature</b> of the final device. The line under it is the <b>function</b> that feature performs.</p>
+    <figure>
+      <a href="img/final-annotated.jpg" target="_blank" rel="noopener"><img src="img/final-annotated.jpg" alt="Annotated final prototype. Y-stand mount: printed cradles and latex-free bands hold the marker on wooden posts. Trigger extension: a longer lever cuts the force needed to fire. 120 degree stop: limits aiming to the target area. Stock marker: safety and semi-auto firing are left untouched. Stand: a 90 cm post carries the marker so campers lift nothing. Foot-turned axis: two disks on a Lazy Susan bearing that campers turn with their feet to aim."></a>
+      <figcaption>The final prototype, labeled by feature and function. Tap to enlarge.</figcaption>
+    </figure>
+    <div class="actions" style="margin:8px 0"><a class="btn" data-cursor="cta" href="https://drive.google.com/file/d/1q5ITa9UG9zbCmC9W_g7QMxzblco3Ozfd/view" target="_blank" rel="noopener">Watch the demo video <span class="arrow">↗</span></a></div>
+
+    <h2>EDP 7 · Testing</h2>
+    <div class="stats">
+      <div><b>$38.64</b><span>Total cost, under the $40 target</span></div>
+      <div><b>15.93 s</b><span>Mean time to remove from the marker</span></div>
+      <div><b>15 / 15</b><span>Removal trials under 20 s</span></div>
+      <div><b>&gt; 100 N</b><span>Load held by the stand</span></div>
+    </div>
+
+    <h3>Test plan</h3>
+    <div class="tbl test"><table>
+      <thead><tr><th>Criterion &amp; target</th><th>How we measure it</th><th>Test type</th><th>Repeats</th><th>Who</th></tr></thead>
+      <tbody>
+        <tr><td>Stable · ≥ 100 N on the full device</td><td>Apply 100 N for 5 minutes, then check for tipping, slipping, cracks, or permanent deflection.</td><td>Standard · direct</td><td class="num">3</td><td>Our team</td></tr>
+        <tr><td>Sturdy · &gt; 10 N on the trigger</td><td>Apply 10 N to the trigger interface for 1 minute, checking for breaks or permanent deformation.</td><td>Standard · direct</td><td class="num">5</td><td>Our team</td></tr>
+        <tr><td>Safe · NXL guidelines</td><td>Check each applicable guideline against a checklist.</td><td>Standard · direct</td><td class="num">1</td><td>Our team, confirmed by Malia White</td></tr>
+        <tr><td>Easy to use · average UDS ≥ 3.5</td><td>Each participant tries to aim and fire while an observer rates them on our UDS.</td><td>Constructed · surrogate</td><td class="num">5 people × 3 shots</td><td>Our team and camp staff</td></tr>
+        <tr><td>Enduring · ≥ 10,400 uses</td><td>Cycle the trigger interface at about 1 Hz up to 11,000 times; the force to fire must stay ≤ 5 N.</td><td>Standard · accelerated</td><td class="num">1 × 11,000</td><td>Our team</td></tr>
+        <tr><td>Economical · ≤ $40 per assembly</td><td>Total the bill of materials from receipts and OEDK prices.</td><td>Standard · direct</td><td class="num">1</td><td>Our team</td></tr>
+        <tr><td>Easy to maintain · &lt; 20 s to remove</td><td>Time a full removal from the marker with a stopwatch.</td><td>Standard · direct</td><td class="num">5 × 3 members</td><td>Our team</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Results</h3>
+    <div class="tbl test"><table>
+      <thead><tr><th>Criterion</th><th>Target</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Safe</td><td>Cross-bolt safety kept, semi-auto only, no discharge without the interface</td><td><div class="res"><span class="pill">Works</span><span>Met. The marker's safety and firing mode are untouched.</span></div></td></tr>
+        <tr><td>Stable</td><td class="num">≥ 100 N for 5 min</td><td><div class="res"><span class="pill">Works</span><span>Held more than 100 N with no tipping, slipping, or cracks.</span></div></td></tr>
+        <tr><td>Sturdy</td><td class="num">≥ 10 N for 1 min</td><td><div class="res"><span class="pill">Works</span><span>The trigger interface held more than 10 N.</span></div></td></tr>
+        <tr><td>Economical</td><td class="num">≤ $40</td><td><div class="res"><span class="pill">Works</span><span>$38.64 for one full assembly.</span></div></td></tr>
+        <tr><td>Easy to maintain</td><td class="num">&lt; 20 s to remove</td><td><div class="res"><span class="pill">Works</span><span>Mean 15.93 s over 15 trials by 3 people (13.2–18.4 s).</span></div></td></tr>
+        <tr><td>Enduring</td><td class="num">≥ 10,400 uses</td><td><div class="res"><span class="pill dim">Planned</span><span>Accelerated fatigue test designed. See project status.</span></div></td></tr>
+        <tr><td>Easy to use</td><td class="num">UDS ≥ 3.5</td><td><div class="res"><span class="pill dim">Pending</span><span>Needs user trials with campers and staff.</span></div></td></tr>
+      </tbody>
+    </table></div>
+
+    <p style="margin-top:16px">The prototype met all three constraints. It never fires without the camper engaging the interface, the stand held more than 100 N without tipping or cracking, and the trigger interface held more than 10 N. It also met both objectives we could measure: one assembly costs $38.64, and staff removed it from the marker in 15.93 s on average, with every trial under 20 s. Durability and ease of use still need testing with the finished hands-free trigger and real users.</p>
+    <h3>Removal time</h3>
+    <figure>
+      <img src="img/detach-chart.jpg" alt="Chart of 15 removal trials by three team members, all under the 20 second limit">
+      <figcaption>Every removal trial finished under the 20 s limit. Mean 15.93 s.</figcaption>
+    </figure>
+
+    <h3>Cost breakdown</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Item</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td>Wood</td><td class="num">$4.61</td></tr>
+        <tr><td>PLA filament, about 175 g</td><td class="num">$3.50</td></tr>
+        <tr><td>Pan/tilt tripod head</td><td class="num">$19.99</td></tr>
+        <tr><td>Lazy Susan bearing</td><td class="num">$8.15</td></tr>
+        <tr><td>Paint</td><td class="num">$2.39</td></tr>
+        <tr><td><b>Total</b></td><td class="num"><b>$38.64</b></td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Project status</h2>
+    <p>The full-size prototype works on the camp's real marker and meets every constraint, plus the cost and maintenance targets. It is not ready to hand off yet.</p>
+    <h3>Limitations</h3>
+    <ul class="rows">
+      <li><span>Lower-limb function needed</span><span class="r">Campers must turn the base and reach the trigger extension, so it doesn't yet serve every camper</span></li>
+      <li><span>Durability unproven</span><span class="r">The 11,000-cycle fatigue test hasn't been run</span></li>
+      <li><span>Ease of use unproven</span><span class="r">No campers or staff have rated it on our UDS yet</span></li>
+    </ul>
+    <h3>What the next team should focus on</h3>
+    <ol class="steps">
+      <li>Add a spring-returned foot pedal and pulley so campers can fire hands-free.</li>
+      <li>Run the accelerated fatigue test: about 1 cycle per second up to 11,000 cycles, with firing force staying at or under 5 N.</li>
+      <li>Run usability trials with campers and staff, aiming for an average UDS of 3.5 or higher.</li>
+      <li>Hand the finished device to Camp For All, targeting February 1, 2027.</li>
+    </ol>
     <div class="next"><a href="#analysis">← Analysis</a><a href="#prototype">Prototype Iteration →</a></div>
   </div>
 
@@ -667,8 +783,9 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
     <dl class="iter">
       <div><dt>Built from</dt><dd>Cardboard, straws, string, hot glue, tape, small bearings, and dowel rods, at a small scale. Each subsystem was built separately.</dd></div>
       <div><dt>Purpose</dt><dd>Check the idea and geometry cheaply before CAD. Can the Y-stand hold the marker steady? Can a bearing turn a moving stand on top of a fixed one? Can the mount fit the marker?</dd></div>
-      <div><dt>Results</dt><dd>The Y-stand stands on its own and the axis rotates a full 360°, more than we need. The materials can't hold a real marker, but that is a limit of lo-fi materials, not of the design. The Y-stand and spring + rod trigger worked as expected.</dd></div>
-      <div><dt>Lessons</dt><dd>Add stops to limit rotation to about 120° for safety. Raise the front and back mounts above the middle to cradle the marker. The scaled-down base couldn't be connected to the full-size parts, so integration is untested.</dd></div>
+      <div><dt>Successes</dt><dd>The Y-stand stands on its own and the axis rotates a full 360°, more than we need. The Y-stand and spring + rod trigger worked as expected.</dd></div>
+      <div><dt>Limitations</dt><dd>Nothing stops the 360° rotation, and the lo-fi materials can't hold a real marker (a limit of the materials, not the design). The scaled-down base couldn't be connected to the full-size parts, so integration is untested.</dd></div>
+      <div><dt>Lessons</dt><dd>Add stops to limit rotation to about 120° for safety. Raise the front and back mounts above the middle to cradle the marker.</dd></div>
       <div><dt>Next</dt><dd>Move every component into CAD, with a larger bearing and more durable materials.</dd></div>
     </dl>
 
@@ -680,7 +797,8 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
     </div>
     <dl class="iter">
       <div><dt>Purpose</dt><dd>Improve durability and precision, much closer to the device's real function.</dd></div>
-      <div><dt>Results</dt><dd>The axis turns smoothly through 360°. The stand supports the proportional weight of a 3D-printed model marker, and the mount fits snugly around it.</dd></div>
+      <div><dt>Successes</dt><dd>The axis turns smoothly through 360°. The stand supports the proportional weight of a 3D-printed model marker, and the mount fits snugly around it.</dd></div>
+      <div><dt>Limitations</dt><dd>No height adjustment, and the trigger still needs a strong pull. The elephant method wasn't printed yet.</dd></div>
       <div><dt>Feedback</dt><dd>Dr. Heather Bisesti suggested adding vertical adjustment to better match the paintball experience, and a push trigger so campers with limited strength can fire more easily.</dd></div>
       <div><dt>Next</dt><dd>Build and test a push-trigger version with adjustable height, and 3D print the elephant method.</dd></div>
     </dl>
@@ -692,8 +810,8 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
     </div>
     <dl class="iter">
       <div><dt>Purpose</dt><dd>Match how the final product works. The materials aren't final, but the design nearly is. What remains is improving the joints.</dd></div>
-      <div><dt>Results</dt><dd>Campers can turn the whole attachment smoothly and quickly with their feet. Rotation stops at 120° so users can't aim at themselves. The device is sturdy and stable, and it fits snugly around the marker.</dd></div>
-      <div><dt>Lessons</dt><dd>The materials still aren't durable enough, the elephant method isn't integrated yet, and the slots need adjusting to fit the marker better.</dd></div>
+      <div><dt>Successes</dt><dd>Campers can turn the whole attachment smoothly and quickly with their feet. Rotation stops at 120° so users can't aim at themselves. The device is sturdy and stable, and it fits snugly around the marker.</dd></div>
+      <div><dt>Limitations</dt><dd>The materials still aren't durable enough, the elephant method isn't integrated yet, and the slots need adjusting to fit the marker better.</dd></div>
       <div><dt>Next</dt><dd>Build a high-fidelity device with a working elephant method, better materials, and pitch adjustment.</dd></div>
     </dl>
 
@@ -706,6 +824,8 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
       <div><dt>Built from</dt><dd>Two wooden disks joined by a Lazy Susan bearing, a wooden post about 90 cm tall, and a wooden carrier board. Three printed supports held the barrel, the body, and the lower rear of the marker.</dd></div>
       <div><dt>Sizing</dt><dd>Our user-profile data set the scale: upper-arm lengths from 26.7 to 42.9 cm, and a median tip pinch of about 15 N for adults with motor neuron disorders. The stand carries the 2.5 kg marker assembly; the trigger extension handles firing.</dd></div>
       <div><dt>Safety</dt><dd>A wooden stop limits rotation to about 120°, matching the target area. The pointer on the upper disk lines up with the barrel, so campers and staff can see where it's aimed.</dd></div>
+      <div><dt>Successes</dt><dd>The first build at full scale on the real marker. The base turns smoothly and the stop keeps aiming inside the target area.</dd></div>
+      <div><dt>Limitations</dt><dd>The long printed support stems were slow to print and flexed, and the open supports didn't keep the marker from lifting out. Both led to v5.</dd></div>
     </dl>
 
     <h2>v5 · Stronger, slimmer Y-stand supports</h2>
@@ -714,6 +834,8 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
       <div><dt>Change</dt><dd>We replaced the long printed stems with wooden posts and kept the fitted cradles 3D-printed. The short rear support stayed fully printed, since its angled stem near the CO₂ tank would be hard to make in wood.</dd></div>
       <div><dt>Why</dt><dd>Wood posts are cut to length instead of printed at full height. That saved print time and made the posts stiffer.</dd></div>
       <div><dt>Retention</dt><dd>Open cradles hold the marker from below but don't stop it lifting out. We added hooks and latex-free retaining bands at the barrel, body, and rear connection. The bands hold the marker down and the cradle walls stop it sliding sideways.</dd></div>
+      <div><dt>Successes</dt><dd>Stiffer posts, less print time, and a marker that stays seated at three points.</dd></div>
+      <div><dt>Limitations</dt><dd>The angled rear support near the CO₂ tank still has to be fully printed.</dd></div>
     </dl>
     <figure style="margin-top:20px"><img src="img/final-ystand.jpg" alt="Final Y-stand: wooden posts with white printed cradles and retaining bands holding the Tippmann marker at the barrel, body, and rear"><figcaption>Final Y-stand with wooden posts, printed cradles, and retaining bands at three points.</figcaption></figure>
 
@@ -726,6 +848,8 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
     <dl class="iter">
       <div><dt>Revision</dt><dd>The final interface splits into a curved main body and a thinner companion plate. Locating pins and recesses align them, so they grip the trigger more firmly than the two-rod version.</dd></div>
       <div><dt>Extension</dt><dd>The long lever is a rounded plywood strip, laser-cut, with two hexagonal openings that screw it to the printed interface. That keeps the long part simple to make and the fitted parts detailed.</dd></div>
+      <div><dt>Successes</dt><dd>The two-part clamp grips the trigger more firmly than the two-rod first version, and the trigger interface held more than 10 N.</dd></div>
+      <div><dt>Limitations</dt><dd>Campers still press the lever directly. The planned foot pedal and pulley for hands-free firing aren't built yet.</dd></div>
     </dl>
 
     <h2>Final prototype</h2>
@@ -753,86 +877,16 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
       <figure><img src="img/final-mid.jpg" alt="Middle mount gripping both sides of the marker body below the rail"><figcaption>5 · Middle attachment mechanism</figcaption></figure>
       <figure><img src="img/final-stop.jpg" alt="Wooden stop screwed to the edge of the rotating plywood disk"><figcaption>6 · Stop that prevents more than 120° of rotation</figcaption></figure>
     </div>
-    <div class="actions" style="margin:4px 0 8px"><a class="ghost" data-cursor="cta" href="https://drive.google.com/file/d/1q5ITa9UG9zbCmC9W_g7QMxzblco3Ozfd/view" target="_blank" rel="noopener">Watch the demo video <span class="arrow">↗</span></a></div>
+    <div class="actions" style="margin:4px 0 8px"><a class="btn" data-cursor="cta" href="https://drive.google.com/file/d/1q5ITa9UG9zbCmC9W_g7QMxzblco3Ozfd/view" target="_blank" rel="noopener">Watch the demo video <span class="arrow">↗</span></a></div>
     <dl class="iter" style="margin-top:20px">
-      <div><dt>Achieved</dt><dd>A to-scale version of our solution: a foot axis campers can really turn with their feet, a stand that mounts onto the marker, and materials that generally support the device's weight.</dd></div>
+      <div><dt>Successes</dt><dd>A full-size device on the camp's real marker: a foot axis campers can turn with their feet, a stand that carries the marker, and a trigger extension that cuts the force to fire. It meets every constraint and costs $38.64.</dd></div>
+      <div><dt>Limitations</dt><dd>It needs some lower-limb function, and durability and ease of use haven't been tested yet. See the project status in Design Solution.</dd></div>
     </dl>
-    <div class="next"><a href="#solution">← Solution</a><a href="#testing">Testing &amp; Next Steps →</a></div>
+    <div class="next"><a href="#solution">← Solution</a><a href="#communication">Communication →</a></div>
   </div>
-
-  <!-- TESTING -->
-  <div class="stage" id="s-testing">
-    <p class="eyebrow">Stage 05 · EDP 7 &amp; beyond</p>
-    <h1>Testing &amp; Next Steps</h1>
-    <p class="lede">How we checked the final prototype against our design criteria, and what comes next before it goes to Camp For All.</p>
-    <div class="stats">
-      <div><b>$38.64</b><span>Total cost, under the $40 target</span></div>
-      <div><b>15.93 s</b><span>Mean time to remove from the marker</span></div>
-      <div><b>15 / 15</b><span>Removal trials under 20 s</span></div>
-      <div><b>&gt; 100 N</b><span>Load held by the stand</span></div>
-    </div>
-
-    <h2>EDP 7 · Verification results</h2>
-    <div class="tbl test"><table>
-      <thead><tr><th>Criterion</th><th>Target</th><th>Result</th></tr></thead>
-      <tbody>
-        <tr><td>Safe</td><td>Cross-bolt safety kept, semi-auto only, no discharge without the interface</td><td><div class="res"><span class="pill">Works</span><span>Met. The marker's safety and firing mode are untouched.</span></div></td></tr>
-        <tr><td>Stable</td><td class="num">≥ 100 N for 5 min</td><td><div class="res"><span class="pill">Works</span><span>Held more than 100 N with no tipping, slipping, or cracks.</span></div></td></tr>
-        <tr><td>Sturdy</td><td class="num">≥ 10 N for 1 min</td><td><div class="res"><span class="pill">Works</span><span>The trigger interface held more than 10 N.</span></div></td></tr>
-        <tr><td>Economical</td><td class="num">≤ $40</td><td><div class="res"><span class="pill">Works</span><span>$38.64 for one full assembly.</span></div></td></tr>
-        <tr><td>Easy to maintain</td><td class="num">&lt; 20 s to remove</td><td><div class="res"><span class="pill">Works</span><span>Mean 15.93 s over 15 trials by 3 people (13.2–18.4 s).</span></div></td></tr>
-        <tr><td>Enduring</td><td class="num">≥ 10,400 uses</td><td><div class="res"><span class="pill dim">Planned</span><span>Accelerated fatigue test designed. See future steps.</span></div></td></tr>
-        <tr><td>Easy to use</td><td class="num">UDS ≥ 3.5</td><td><div class="res"><span class="pill dim">Pending</span><span>Needs user trials with campers and staff.</span></div></td></tr>
-      </tbody>
-    </table></div>
-
-    <h3>Removal time</h3>
-    <figure>
-      <img src="img/detach-chart.jpg" alt="Chart of 15 removal trials by three team members, all under the 20 second limit">
-      <figcaption>Every removal trial finished under the 20 s limit. Mean 15.93 s.</figcaption>
-    </figure>
-
-    <h3>Cost breakdown</h3>
-    <div class="tbl"><table>
-      <thead><tr><th>Item</th><th>Cost</th></tr></thead>
-      <tbody>
-        <tr><td>Wood</td><td class="num">$4.61</td></tr>
-        <tr><td>PLA filament, about 175 g</td><td class="num">$3.50</td></tr>
-        <tr><td>Pan/tilt tripod head</td><td class="num">$19.99</td></tr>
-        <tr><td>Lazy Susan bearing</td><td class="num">$8.15</td></tr>
-        <tr><td>Paint</td><td class="num">$2.39</td></tr>
-        <tr><td><b>Total</b></td><td class="num"><b>$38.64</b></td></tr>
-      </tbody>
-    </table></div>
-
-    <h2>How we tested</h2>
-    <div class="tbl test"><table>
-      <thead><tr><th>Criterion &amp; target</th><th>How we measure it</th><th>Test type</th><th>Repeats</th><th>Who</th></tr></thead>
-      <tbody>
-        <tr><td>Stable · ≥ 100 N on the full device</td><td>Apply 100 N for 5 minutes, then check for tipping, slipping, cracks, or permanent deflection.</td><td>Standard · direct</td><td class="num">3</td><td>Our team</td></tr>
-        <tr><td>Sturdy · &gt; 10 N on the trigger</td><td>Apply 10 N to the trigger interface for 1 minute, checking for breaks or permanent deformation.</td><td>Standard · direct</td><td class="num">5</td><td>Our team</td></tr>
-        <tr><td>Safe · NXL guidelines</td><td>Check each applicable guideline against a checklist.</td><td>Standard · direct</td><td class="num">1</td><td>Our team, confirmed by Malia White</td></tr>
-        <tr><td>Easy to use · average UDS ≥ 3.5</td><td>Each participant tries to aim and fire while an observer rates them on our UDS.</td><td>Constructed · surrogate</td><td class="num">5 people × 3 shots</td><td>Our team and camp staff</td></tr>
-        <tr><td>Enduring · ≥ 10,400 uses</td><td>Cycle the trigger interface at about 1 Hz up to 11,000 times; the force to fire must stay ≤ 5 N.</td><td>Standard · accelerated</td><td class="num">1 × 11,000</td><td>Our team</td></tr>
-        <tr><td>Economical · ≤ $40 per assembly</td><td>Total the bill of materials from receipts and OEDK prices.</td><td>Standard · direct</td><td class="num">1</td><td>Our team</td></tr>
-        <tr><td>Easy to maintain · &lt; 20 s to remove</td><td>Time a full removal from the marker with a stopwatch.</td><td>Standard · direct</td><td class="num">5 × 3 members</td><td>Our team</td></tr>
-      </tbody>
-    </table></div>
-
-    <h2>Future steps</h2>
-    <ul class="rows">
-      <li><span><b>Hands-free firing.</b> A spring-returned foot pedal and pulley so campers can fire without using their hands.</span></li>
-      <li><span><b>Fatigue test.</b> Run the accelerated durability test to confirm the device lasts a full season.</span></li>
-      <li><span><b>Usability trials.</b> Rate campers and staff on our UDS to confirm the device is easy to use.</span></li>
-      <li><span><b>Handoff.</b> Deliver the finished device to Camp For All, targeting February 1, 2027.</span></li>
-    </ul>
-    <div class="note" style="margin-top:20px"><b>Limitation</b>The current design needs some lower-limb function to turn the foot axis and press the trigger, so it doesn't yet serve every camper.</div>
-    <div class="next"><a href="#prototype">← Prototype</a><a href="#communication">Communication →</a></div>
-  </div>
-
   <!-- COMMUNICATION -->
   <div class="stage" id="s-communication">
-    <p class="eyebrow">Stage 06 · Technical communication</p>
+    <p class="eyebrow">Stage 05 · Technical communication</p>
     <h1>Communication</h1>
     <p class="lede">Our final report, oral presentation, and prototype demonstration poster.</p>
 
@@ -847,6 +901,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
     </div>
 
     <h2>Oral presentation</h2>
+    <p>Our midterm oral presentation walks through the problem at Camp For All, our design criteria, how we chose Idea 12, and our early prototypes, followed by questions from reviewers.</p>
     <div class="video">
       <video controls preload="none" playsinline poster="img/video-poster.jpg">
         <source src="media/presentation.mp4" type="video/mp4">
@@ -856,6 +911,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
     <p class="cap">Parity Aim prototype presentation · 14 min · Jason Fu, Reid Waldon, Lukah Villarreal</p>
 
     <h2>Prototype demonstration poster</h2>
+    <p>Our poster for the final prototype demonstration sums up the project on one page: the need, our design criteria, the final device, and our test results.</p>
     <figure>
       <img src="img/poster.jpg" alt="Parity Aim prototype demonstration poster">
     </figure>
@@ -873,7 +929,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
     <h2>Key feedback</h2>
     <div class="note"><b>"How will you measure durability from a sketch?"</b>We proposed accelerated testing as a proxy, borrowed from industry practice our mentor described.</div>
     <div class="note" style="margin-top:12px"><b>Add vertical adjustment and a push trigger</b>After v2, Dr. Bisesti's feedback led us to plan an adjustable-height, push-trigger version for campers with limited strength.</div>
-    <div class="next"><a href="#testing">← Testing</a><a href="#me">About Me →</a></div>
+    <div class="next"><a href="#prototype">← Prototype</a><a href="#me">About Me →</a></div>
   </div>
 
   <!-- ABOUT ME -->
@@ -888,6 +944,24 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
         <p>I coordinated our team's schedule, organizing who did what and when. I initially struggled to contribute on a team far more experienced than I was, so I completed OEDK modules on the basics and laser cutting and taught myself CAD through YouTube. I also led the revisions and final version of our report.</p>
       </div>
     </div>
+
+    <h2>Working in teams</h2>
+    <p>As the team's researcher and scheduler, I kept the prototyping phase on track by planning who built, printed, and tested what, and when. My biggest challenge was joining a team with far more hands-on experience than me. Instead of stepping back, I closed the gap: I trained at the OEDK and learned CAD on my own so I could take real work off my teammates. I also led the revisions and final version of our report, pulling everyone's sections into one consistent document.</p>
+
+    <h2>Engineering design skills</h2>
+    <p>This project taught me to let evidence drive decisions. Research on users and existing products set our design criteria, screening and Pugh scoring narrowed 77 partial ideas to one, and testing showed where the prototype worked and where it fell short. Across six prototype iterations I learned to build cheaply first, test early, and change the design when a test showed it wasn't working, like our pivot to a foot-turned base.</p>
+
+    <h2>Technical skills</h2>
+    <ul class="rows">
+      <li><span>CAD</span><span class="r">Self-taught through YouTube to model printed parts</span></li>
+      <li><span>Fabrication</span><span class="r">OEDK basics and laser-cutting training</span></li>
+      <li><span>Research</span><span class="r">User profiles, safety standards, and existing products</span></li>
+      <li><span>Testing</span><span class="r">Test plans tied to measurable design criteria</span></li>
+      <li><span>Technical writing</span><span class="r">Led the final design report</span></li>
+    </ul>
+
+    <h2>Career goals</h2>
+    <p>I'm studying Electrical and Computer Engineering at Rice, focusing on photonics, electronics, and nano-devices. I want to build technology that widens access, the same goal behind Parity Aim and the UNbound Youth Initiative.</p>
     <div class="next"><a href="#communication">← Communication</a><span></span></div>
   </div>
 </section>
@@ -903,7 +977,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
   // Always open at the top: a restored scroll position would tuck the hero under the sticky nav.
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.addEventListener("load", function () { window.scrollTo(0, 0); });
-  var stages = ["team", "analysis", "solution", "prototype", "testing", "communication", "me"];
+  var stages = ["team", "analysis", "solution", "prototype", "communication", "me"];
   function route() {
     var h = (location.hash || "#about").slice(1), tab = h, stage = null;
     if (stages.indexOf(h) > -1) { tab = "parity"; stage = h; }
