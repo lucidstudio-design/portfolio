@@ -31,8 +31,68 @@ const PARTS = {
 const MATS = {
   wood: [0xd9b583, 0.78, 0], ply: [0xc9a274, 0.82, 0], pla: [0xf1f2f4, 0.55, 0],
   black: [0x1d1e22, 0.42, 0.35], dark: [0x0d0e11, 0.35, 0.45], tank: [0x15161a, 0.25, 0.6],
-  steel: [0xb9c0c8, 0.3, 0.9], band: [0xc29a5f, 0.85, 0], bearing: [0x3a3e46, 0.35, 0.8], lid: [0xdfe3ea, 0.12, 0],
+  steel: [0xb9c0c8, 0.3, 0.9], hose: [0x9aa1aa, 0.5, 0.85], grip: [0x27282d, 0.92, 0.05], void: [0x020203, 0.95, 0], band: [0xc29a5f, 0.85, 0], bearing: [0x3a3e46, 0.35, 0.8], lid: [0xdfe3ea, 0.12, 0],
 };
+
+// Receiver side markings, drawn in reference-photo pixels (2x) so they line up with the
+// traced outline: grooves, slots, screws, the TIPPMANN logo and the 98 CUSTOM badge.
+// flip puts the front of the receiver on the right, for the side that faces +z.
+function sideDecal(flip) {
+  const W = (1184 - 195) * 2, H = (412 - 195) * 2;
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
+  const g = c.getContext('2d');
+  const X = (px) => { const x = (px - 195) * 2; return flip ? W - x : x; };
+  const Y = (py) => (py - 195) * 2;
+  g.lineCap = 'round';
+  const groove = (x1, x2, y, w) => {
+    g.strokeStyle = 'rgba(0,0,0,0.9)';
+    g.lineWidth = w;
+    g.beginPath(); g.moveTo(X(x1), Y(y)); g.lineTo(X(x2), Y(y)); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,0.10)';
+    g.lineWidth = 3;
+    g.beginPath(); g.moveTo(X(x1), Y(y) + w / 2 + 2); g.lineTo(X(x2), Y(y) + w / 2 + 2); g.stroke();
+  };
+  groove(420, 1050, 232, 10);
+  groove(625, 875, 312, 50);
+  groove(915, 1110, 322, 26);
+  g.strokeStyle = 'rgba(0,0,0,0.6)';
+  g.lineWidth = 3;
+  g.beginPath(); g.moveTo(X(605), Y(200)); g.lineTo(X(605), Y(252)); g.stroke();
+  for (const [sx, sy] of [[232, 236], [640, 240], [1140, 264], [565, 355], [740, 392], [1092, 396]]) {
+    const gr = g.createRadialGradient(X(sx) - 4, Y(sy) - 4, 1, X(sx), Y(sy), 15);
+    gr.addColorStop(0, '#9a9ea6');
+    gr.addColorStop(0.6, '#3a3c42');
+    gr.addColorStop(1, '#101114');
+    g.fillStyle = gr;
+    g.beginPath(); g.arc(X(sx), Y(sy), 14, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = 'rgba(0,0,0,0.8)';
+    g.lineWidth = 3;
+    g.beginPath(); g.moveTo(X(sx) - 7, Y(sy)); g.lineTo(X(sx) + 7, Y(sy)); g.stroke();
+  }
+  const word = (text, px, py, w, font, fill) => {
+    g.save();
+    g.font = font;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    const m = g.measureText(text).width;
+    g.translate(X(px), Y(py));
+    g.scale(w / m, 1);
+    g.fillStyle = fill;
+    g.fillText(text, 0, 0);
+    g.restore();
+  };
+  word('TIPPMANN', 410, 309, 520, '900 92px Arial Black, Arial, sans-serif', '#d6d8de');
+  g.fillStyle = '#0a0a0c';
+  g.strokeStyle = 'rgba(214,216,222,0.75)';
+  g.lineWidth = 3;
+  const bx = Math.min(X(650), X(860)), bw = Math.abs(X(860) - X(650));
+  g.beginPath(); g.roundRect(bx, Y(294), bw, Y(330) - Y(294), 30); g.fill(); g.stroke();
+  word('98 CUSTOM', 755, 313, 330, 'italic 900 58px Arial Black, Arial, sans-serif', '#e6e7eb');
+  word('PUSH SAFE', 945, 384, 90, '700 22px Arial, sans-serif', 'rgba(214,216,222,0.7)');
+  return c;
+}
 
 function start() {
   const probe = document.createElement('canvas');
@@ -175,53 +235,110 @@ function start() {
   for (const s of [-1, 1]) add(gCradle, box(5.2, 8, 1.1, 0.25), 'pla', 'cradle', [8.5, 121, 2.65 * s]);
   add(gCradle, box(0.6, 0.35, 6), 'band', 'cradle', [8.5, 127.7, 0]);
   for (const s of [-1, 1]) add(gCradle, box(0.6, 2.8, 0.35), 'band', 'cradle', [8.5, 126.3, 3.0 * s]);
-  add(gCradle, box(3.4, 2.6, 4.2, 0.3), 'pla', 'cradle', [-7, 104.9, 0]);
-  const rearBand = add(gCradle, new THREE.TorusGeometry(1.95, 0.22, 10, 28), 'band', 'cradle', [-7, 107.8, 0], [0, Math.PI / 2, 0]);
+  add(gCradle, box(3.4, 2.6, 4.2, 0.3), 'pla', 'cradle', [-7, 104.3, 0]);
+  const rearBand = add(gCradle, new THREE.TorusGeometry(1.95, 0.22, 10, 28), 'band', 'cradle', [-7, 107.2, 0], [0, Math.PI / 2, 0]);
   rearBand.castShadow = false;
 
-  // Marker: Tippmann 98 Custom (simplified)
-  add(gMarker, cyl(1.35, 1.35, 30), 'black', 'marker', [26, AXIS_Y, 0], X);
-  add(gMarker, cyl(1.55, 1.55, 1.2), 'dark', 'marker', [40.6, AXIS_Y, 0], X);
-  add(gMarker, cyl(1.95, 1.95, 3), 'dark', 'marker', [12.5, AXIS_Y, 0], X);
-  add(gMarker, box(22, 10.5, 4.2, 0.8), 'black', 'marker', [1, 122.25, 0]);
-  add(gMarker, box(16, 1, 2.3, 0.2), 'dark', 'marker', [2, 128, 0]);
-  for (let i = 0; i < 10; i++) add(gMarker, box(0.55, 0.5, 2.4), 'black', 'marker', [-5.2 + i * 1.6, 128.6, 0]);
-  add(gMarker, box(2, 6, 3.6, 0.4), 'dark', 'marker', [-10.6, 123.5, 0]);
-  add(gMarker, box(3, 9, 3.4, 1.1), 'black', 'marker', [4.5, 112.5, 0], [0, 0, 0.08]);
-  add(gMarker, box(5.5, 0.6, 1.2, 0.2), 'dark', 'marker', [-1.4, 112.4, 0]);
-  add(gMarker, box(0.6, 4.6, 1.2, 0.2), 'dark', 'marker', [1.1, 114.7, 0]);
-  const grip = add(gMarker, box(3.4, 11.5, 3.8, 1.1), 'black', 'marker', [-4.2, 111.6, 0], [0, 0, -0.26]);
-  grip.userData.part = 'marker';
-  // trigger, pivoting at the receiver
-  const trigPivot = group(gMarker);
-  trigPivot.position.set(-0.5, 117, 0);
-  add(trigPivot, box(0.7, 3.8, 1, 0.2), 'steel', 'marker', [0, -1.9, 0]);
+  // Marker: Tippmann 98 Custom, traced from side photos of the camp's marker.
+  // Outlines are in reference-photo pixels: the receiver front sits at px 195, the
+  // barrel axis at py 273, and 33.5 px is 1 cm. P() maps them into the model.
+  const PX = 33.5, XF = 20;
+  const P = ([px, py]) => new THREE.Vector2(XF - (px - 195) / PX, (273 - py) / PX);
+  function prof(outer, depth, { holes = [], bevel = 0.22 } = {}) {
+    const sh = new THREE.Shape(outer.map(P));
+    for (const h of holes) sh.holes.push(new THREE.Path(h.map(P)));
+    const core = Math.max(0.05, depth - 2 * bevel);
+    const g = new THREE.ExtrudeGeometry(sh, { depth: core, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 10 });
+    g.translate(0, AXIS_Y, -core / 2);
+    return g;
+  }
+  const M = gMarker;
+  const ZR = [Math.PI / 2, 0, 0]; // y-axis cylinder onto the z axis
+  // receiver, lower trigger housing, front grip, pistol grip, trigger guard
+  add(M, prof([[197, 195], [1158, 195], [1180, 212], [1184, 300], [1182, 362], [1170, 410], [400, 410], [228, 402], [204, 388], [196, 366]], 4.2, { bevel: 0.35 }), 'black', 'marker');
+  add(M, prof([[680, 404], [962, 404], [962, 430], [690, 430]], 3.6), 'black', 'marker');
+  add(M, prof([[262, 404], [405, 404], [408, 440], [398, 470], [396, 545], [305, 545], [300, 520], [288, 512], [296, 492], [284, 482], [292, 462], [278, 452], [284, 432], [264, 425]], 3.6), 'black', 'marker');
+  add(M, prof([[305, 538], [398, 538], [438, 560], [462, 620], [470, 690], [455, 715], [345, 718], [330, 700], [336, 676], [322, 656], [330, 630], [316, 606], [322, 580], [306, 560]], 3.9, { bevel: 0.45 }), 'grip', 'marker');
+  add(M, prof([[890, 404], [1172, 404], [1178, 470], [1192, 600], [1208, 735], [1200, 768], [1010, 770], [996, 735], [984, 712], [990, 690], [972, 668], [978, 640], [962, 616], [966, 590], [948, 566], [952, 540], [930, 515], [915, 470], [898, 440]], 3.4, { bevel: 0.4 }), 'black', 'marker');
+  add(M, prof([[955, 425], [1165, 425], [1176, 520], [1190, 640], [1196, 740], [1150, 752], [1090, 752], [1060, 680], [1030, 600], [1000, 530], [975, 470]], 3.9, { bevel: 0.3 }), 'grip', 'marker');
+  add(M, prof([[712, 410], [900, 410], [900, 530], [738, 530], [712, 508]], 1.5, { holes: [[[732, 426], [884, 426], [884, 514], [744, 514], [732, 500]]], bevel: 0.15 }), 'black', 'marker');
+  // top rail and rear sight
+  add(M, box(21.8, 0.5, 2.4, 0.1), 'dark', 'marker', [2.4, 126.3, 0]);
+  for (let i = 0; i < 21; i++) add(M, box(0.55, 0.45, 2.5, 0.08), 'black', 'marker', [13 - i * 1.05, 126.75, 0]);
+  add(M, box(1.2, 1, 1.6, 0.2), 'black', 'marker', [-8.9, 126.6, 0]);
+  // cocking handle, cocking pin, cross-bolt safety
+  add(M, box(0.9, 2.4, 1.6, 0.25), 'steel', 'marker', [-9.95, 122.15, 0]);
+  add(M, cyl(0.3, 0.3, 4.9, 12), 'steel', 'marker', [-3, 122.25, 0], ZR);
+  add(M, cyl(0.38, 0.38, 4.7, 14), 'dark', 'marker', [-1.2, 120.05, 0], ZR);
+  // printed side markings, mirrored so both sides read correctly
+  const decalW = (1184 - 195) / PX, decalH = (412 - 195) / PX;
+  for (const s of [1, -1]) {
+    const tex = new THREE.CanvasTexture(sideDecal(s > 0));
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    const dm = new THREE.Mesh(new THREE.PlaneGeometry(decalW, decalH), new THREE.MeshStandardMaterial({
+      map: tex, transparent: true, depthWrite: false, roughness: 0.5, metalness: 0.15, polygonOffset: true, polygonOffsetFactor: -2,
+    }));
+    dm.position.set(XF - decalW / 2, AXIS_Y + (273 - (195 + 412) / 2) / PX, 2.115 * s);
+    if (s < 0) dm.rotation.y = Math.PI;
+    dm.userData.part = 'marker';
+    M.add(dm);
+    byPart.marker.push(dm);
+  }
+  // barrel: threaded collar, 16 cm tube, ported tip
+  add(M, cyl(1.65, 1.65, 1.6), 'dark', 'marker', [20.6, AXIS_Y, 0], X);
+  add(M, cyl(1.28, 1.28, 16), 'black', 'marker', [29.4, AXIS_Y, 0], X);
+  add(M, cyl(1.52, 1.52, 3.4), 'dark', 'marker', [39.1, AXIS_Y, 0], X);
+  for (let i = 0; i < 4; i++) for (const s of [-1, 1]) add(M, cyl(0.26, 0.26, 0.2, 12), 'void', 'marker', [37.95 + i * 0.75, AXIS_Y, s * 1.47], ZR);
+  add(M, cyl(0.88, 0.88, 0.1, 24), 'void', 'marker', [40.82, AXIS_Y, 0], X);
+  // trigger, pivoting inside the guard
+  const trigPivot = group(M);
+  const tp = P([840, 425]);
+  trigPivot.position.set(tp.x, AXIS_Y + tp.y, 0);
+  const trigGeo = prof([[838, 426], [856, 426], [852, 460], [858, 498], [846, 502], [838, 470], [836, 446]], 0.9, { bevel: 0.1 });
+  trigGeo.translate(-trigPivot.position.x, -trigPivot.position.y, 0);
+  add(trigPivot, trigGeo, 'dark', 'marker');
   // ASA, neck and CO2 tank, angled back and slightly down
   const dir = new THREE.Vector3(-Math.cos(0.14), -Math.sin(0.14), 0);
-  const asaC = new THREE.Vector3(-7, 107.8, 0);
+  const asaC = new THREE.Vector3(-9, 106.9, 0);
   const along = (d) => asaC.clone().addScaledVector(dir, d);
   const tankRot = [0, 0, Math.PI / 2 - 0.14];
-  add(gMarker, cyl(1.7, 1.7, 5), 'dark', 'marker', along(0).toArray(), tankRot);
-  add(gMarker, cyl(1.2, 1.2, 2.2), 'steel', 'marker', along(3.6).toArray(), tankRot);
-  add(gMarker, cyl(2.9, 2.9, 21), 'tank', 'marker', along(15.2).toArray(), tankRot);
-  add(gMarker, new THREE.SphereGeometry(2.9, 28, 16), 'tank', 'marker', along(25.7).toArray());
-  add(gMarker, new THREE.SphereGeometry(2.9, 28, 16), 'tank', 'marker', along(4.7).toArray());
-  // braided hose from the foregrip to the ASA
+  add(M, cyl(1.7, 1.7, 5), 'dark', 'marker', along(0).toArray(), tankRot);
+  add(M, cyl(1.2, 1.2, 2.2), 'steel', 'marker', along(3.6).toArray(), tankRot);
+  add(M, cyl(2.9, 2.9, 21), 'tank', 'marker', along(15.2).toArray(), tankRot);
+  add(M, new THREE.SphereGeometry(2.9, 28, 16), 'tank', 'marker', along(25.7).toArray());
+  add(M, new THREE.SphereGeometry(2.9, 28, 16), 'tank', 'marker', along(4.7).toArray());
+  // braided hose from the front of the trigger guard down and back to the ASA
   const hose = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(4.5, 108.4, 1.3), new THREE.Vector3(3, 105.2, 1.9), new THREE.Vector3(-2, 104.6, 2.2),
-    new THREE.Vector3(-5.8, 106.2, 1.7), new THREE.Vector3(-6.8, 107.7, 1.2),
+    new THREE.Vector3(6.3, 118.6, 1.2), new THREE.Vector3(6.6, 114, 1.5), new THREE.Vector3(6, 110, 1.8),
+    new THREE.Vector3(4.2, 107.6, 2), new THREE.Vector3(0, 107, 2), new THREE.Vector3(-4, 107, 1.6), new THREE.Vector3(-6.2, 107.1, 1),
   ]);
-  add(gMarker, new THREE.TubeGeometry(hose, 40, 0.38, 10), 'steel', 'marker');
-  // feed neck and hopper
-  add(gMarker, cyl(1.7, 1.7, 5.5), 'dark', 'marker', [9, 131.2, 0]);
-  const gHopper = group(gMarker);
-  gHopper.position.set(4.5, 141.3, 0);
-  gHopper.rotation.z = 0.12;
-  const shell = add(gHopper, new THREE.SphereGeometry(1, 48, 28), 'black', 'marker');
-  shell.scale.set(13, 7.8, 7.6);
-  add(gHopper, new THREE.TorusGeometry(5.1, 0.4, 12, 40), 'dark', 'marker', [12.2, 0.4, 0], [0, Math.PI / 2, 0]);
-  const lid = add(gHopper, cyl(5.1, 5.1, 0.5, 40), 'lid', 'marker', [12.4, 0.4, 0], X);
+  add(M, new THREE.TubeGeometry(hose, 60, 0.4, 10), 'hose', 'marker');
+  add(M, cyl(0.55, 0.55, 1.3, 14), 'steel', 'marker', [6.3, 118.4, 1.2]);
+  add(M, cyl(0.55, 0.55, 1.3, 14), 'steel', 'marker', [-5.9, 107.1, 1], X);
+  // feed elbow and hopper (lid faces back and up, as on the camp's marker)
+  add(M, cyl(1.7, 1.7, 7.4), 'dark', 'marker', [15.3, 129.7, 0]);
+  add(M, cyl(2.05, 2.05, 2, 28), 'black', 'marker', [15.3, 127.4, 0]);
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    add(M, box(0.35, 1.8, 0.5), 'dark', 'marker', [15.3 + 2.1 * Math.cos(a), 127.4, 2.1 * Math.sin(a)], [0, -a, 0]);
+  }
+  const gHopper = group(M);
+  gHopper.position.set(17.8, 139.2, 0);
+  const HOP = [[0, 0], [2.4, 0.4], [4.3, 1.5], [5.8, 3.2], [6.7, 5.5], [6.95, 8.2], [6.8, 11], [6.3, 14], [5.7, 17], [5.25, 19.6], [5.1, 21.6], [5.35, 22.6], [5.35, 23.4], [0, 23.4]];
+  const hopGeo = new THREE.LatheGeometry(HOP.map(([r, t]) => new THREE.Vector2(r, t)), 56);
+  hopGeo.translate(0, -11.7, 0);
+  const HOP_TILT = THREE.MathUtils.degToRad(84);
+  const shell = add(gHopper, hopGeo, 'black', 'marker', [0, 0, 0], [0, 0, HOP_TILT]);
+  shell.scale.z = 0.86;
+  const gLid = group(gHopper);
+  gLid.position.set(-Math.sin(HOP_TILT) * 11.9, Math.cos(HOP_TILT) * 11.9, 0);
+  gLid.rotation.z = THREE.MathUtils.degToRad(164);
+  add(gLid, new THREE.TorusGeometry(5.25, 0.4, 12, 44), 'dark', 'marker', [0, 0, 0], [0, Math.PI / 2, 0]).scale.x = 0.86;
+  const lid = add(gLid, cyl(5.25, 5.25, 0.4, 44), 'lid', 'marker', [0.3, 0, 0], X);
+  lid.scale.z = 0.86;
   lid.castShadow = false;
+  add(gLid, box(0.8, 1.2, 2.2, 0.2), 'dark', 'marker', [0.4, -5.2, 0]);
 
   // Trigger extension: printed clamp + 25.5 cm plywood lever, pivoting at the trigger
   const gLever = group(gMarker);
@@ -254,12 +371,19 @@ function start() {
     chips[k] = b;
   }
   let selected = null;
+  const HILITE = new THREE.Color(0x8a84e2);
   function select(k) {
     selected = k;
     for (const [p, meshes] of Object.entries(byPart)) {
+      // Emissive alone barely shows on pale wood and white PLA, so also tint the
+      // base colour toward periwinkle: light parts turn lilac, dark parts glow.
       for (const m of meshes) {
-        m.material.emissive.setHex(p === k ? 0x8a84e2 : 0x000000);
-        m.material.emissiveIntensity = p === k ? 0.55 : 0;
+        const mt = m.material, on = p === k;
+        mt.userData.base ||= mt.color.clone();
+        mt.color.copy(mt.userData.base);
+        if (on) mt.color.lerp(HILITE, 0.55 + 0.4 * mt.userData.base.getHSL({}).l);
+        mt.emissive.setHex(on ? 0x6a63d6 : 0x000000);
+        mt.emissiveIntensity = on ? 0.5 : 0;
       }
     }
     for (const [p, b] of Object.entries(chips)) b.setAttribute('aria-pressed', p === k ? 'true' : 'false');
@@ -279,7 +403,13 @@ function start() {
   const EXPLODED_TARGET = new THREE.Vector3(6, 102, 0);
   let camAnim = null;
   function flyTo(toP, toT) {
-    camAnim = { t: 0, fromP: camera.position.clone(), fromT: controls.target.clone(), toP, toT };
+    camAnim = { t0: performance.now(), fromP: camera.position.clone(), fromT: controls.target.clone(), toP, toT };
+    // Drop any leftover orbit momentum and hold input until the move finishes,
+    // so a recent drag or zoom can't pull the camera back off course.
+    controls.enabled = false;
+    controls._sphericalDelta?.set(0, 0, 0);
+    controls._panOffset?.set(0, 0, 0);
+    if ('_scale' in controls) controls._scale = 1;
   }
   function homeFor(exploded) {
     const t = exploded ? EXPLODED_TARGET : TARGET;
@@ -302,7 +432,15 @@ function start() {
     stopIntro();
   });
 
-  document.getElementById('pv-reset').addEventListener('click', () => flyTo(...homeFor(explodeTarget === 1)));
+  // Reset puts everything back: aim centred, assembled, nothing selected, home camera.
+  document.getElementById('pv-reset').addEventListener('click', () => {
+    aimTarget = 0;
+    aim.value = '0';
+    aimOut.textContent = '0°';
+    select(null);
+    stopIntro();
+    setExplode(false);
+  });
 
   function stopIntro() { controls.autoRotate = false; }
   canvas.addEventListener('pointerdown', (e) => {
@@ -342,7 +480,7 @@ function start() {
   // ---------- sizing ----------
   function homePos() {
     const a = camera.aspect;
-    const k = a < 0.9 ? 0.92 : 0.86;
+    const k = a < 0.9 ? 0.98 : 0.94;
     return TARGET.clone().add(HOME.clone().sub(TARGET).multiplyScalar(k));
   }
   function resize() {
@@ -417,11 +555,11 @@ function start() {
     }
 
     if (camAnim) {
-      camAnim.t = Math.min(1, camAnim.t + dt / 0.7);
+      camAnim.t = Math.min(1, (performance.now() - camAnim.t0) / 700);
       const k = ease(camAnim.t);
       camera.position.lerpVectors(camAnim.fromP, camAnim.toP, k);
       controls.target.lerpVectors(camAnim.fromT, camAnim.toT, k);
-      if (camAnim.t >= 1) camAnim = null;
+      if (camAnim.t >= 1) { camAnim = null; controls.enabled = true; }
     }
     controls.update();
     renderer.render(scene, camera);

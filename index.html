@@ -225,10 +225,12 @@ button.btn, button.ghost { cursor: pointer; }
 .pa-dec li > span:first-child { font-weight: 600; flex: 0 0 34%; }
 .pa-dec .r { flex: 1; }
 @media (max-width: 620px) { .pa-dec li { flex-direction: column; gap: 4px; } .pa-dec .r { text-align: left; } }
-.pa-res { align-items: start; }
+.grid2.pa-res { grid-template-columns: 1fr; gap: 18px; }
 .pa-res .tbl table { min-width: 0; }
 .pa-res .tbl td:nth-child(2) { font-weight: 400; }
-.pa-res figure img { background: #fff; }
+.pa-chart { padding: 16px 16px 12px; }
+.pa-chart .flabel { margin: 0 0 6px; }
+.pa-chart figcaption { margin-top: 4px; }
 
 figure { margin: 0; }
 figure img { display: block; width: 100%; max-width: 100%; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
@@ -440,9 +442,9 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
 <section class="page" id="p-parity">
   <div class="pa-hero">
     <div>
-      <p class="eyebrow">Parity Aim · Assistive device design · Fall 2026</p>
-      <h1>A $39 stand that lets campers <span class="grad">aim with their feet.</span></h1>
-      <p class="lede">Campers with limited hand or arm function can't steady a paintball marker or pull its trigger. Our three-person team designed, built, and tested a stand that carries the marker, turns with the feet, and fires with a light pull. We built it for Camp For All, a nonprofit camp that serves more than 9,000 people with special needs each year. The closest commercial system costs about $3,000.</p>
+      <p class="eyebrow">Parity Aim · Assistive design for Camp For All · Fall 2026</p>
+      <h1>Opening the paintball range to <span class="grad">every camper.</span></h1>
+      <p class="lede">Camp For All is a nonprofit, barrier-free camp that serves more than 9,000 children and adults with special needs each year. On its paintball range, campers with limited hand or arm function couldn't steady the marker or pull its trigger, so they couldn't play on their own. Working with the camp's program supervisor, our three-person team designed, built, and tested a $39 stand that carries the marker, turns with the feet, and fires with a light pull. The closest commercial system costs about $3,000.</p>
       <dl class="meta pa-meta">
         <div><dt>Role</dt><dd>Research, CAD, fabrication, scheduling, and lead author of the design report</dd></div>
         <div><dt>Team</dt><dd>Jason Fu, Reid Waldon, Lukah Villarreal</dd></div>
@@ -483,7 +485,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
     </div>
     <div class="pv-parts" id="pv-parts" hidden aria-label="Parts"></div>
   </div>
-  <p class="cap">A model built from our measured dimensions. Marker shapes are simplified.</p>
+  <p class="cap">The stand is modeled from our measured dimensions, and the marker is traced from photos of the camp's Tippmann 98 Custom.</p>
 
   <h2>The problem</h2>
   <div class="grid2 pa-prob">
@@ -499,7 +501,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
     <div><b>User and market research</b><p>Built our user profile from body-size and grip-strength data, from 10-year-olds to adults, and benchmarked commercial products and safety standards. This research set our seven measurable design criteria.</p></div>
     <div><b>CAD and fabrication</b><p>I came in with less hands-on experience than my teammates. To close the gap, I taught myself CAD and completed OEDK fabrication and laser-cutting training, so I could model and build printed and laser-cut parts.</p></div>
     <div><b>Project scheduling</b><p>Planned who built, printed, and tested what across six prototype iterations, from October 19 to the December 4 final review.</p></div>
-    <div><b>Technical writing</b><p>Led the revisions and final version of our 47-page design report, combining three authors' sections into one consistent document.</p></div>
+    <div><b>Technical writing</b><p>Led the revisions and final version of our 59-page design report, combining three authors' sections into one consistent document.</p></div>
   </div>
 
   <h2>How we got there</h2>
@@ -507,7 +509,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
     <li><b>Define</b><span>A client interview and a visit to the range turned the need into seven testable criteria, such as holding 100 N, firing with no more than 5 N, costing $40 or less, and letting staff remove the marker in under 20 s.</span></li>
     <li><b>Ideate and select</b><span>77 partial ideas, combined in a morph chart into 30 full concepts. Pugh screening and weighted scoring narrowed them to one.</span></li>
     <li><b>Prototype</b><span>Six iterations, from straws and cardboard to full size. The key pivot: early models showed the tripod was hard to aim, so we switched to a pottery-wheel base turned with the feet.</span></li>
-    <li><b>Test</b><span>Each criterion got a test with a pass/fail threshold. 5 of 7 pass. Durability and ease of use need the hands-free trigger and real users.</span></li>
+    <li><b>Test</b><span>Each criterion got a test with a pass/fail threshold. Five of seven have results that meet their targets. Durability needs an 11,000-cycle fatigue test, and ease of use needs trials with campers.</span></li>
   </ol>
   <div class="pa-iters">
     <figure><img src="img/v1-ystand.jpg" alt="Low-fidelity Y-stand made from straws, popsicle sticks, and plastic clips, labeled"><figcaption>v1 · Straw and cardboard models</figcaption></figure>
@@ -531,24 +533,88 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
     <div class="tbl"><table>
       <thead><tr><th>Criterion</th><th>Target</th><th>Result</th></tr></thead>
       <tbody>
-        <tr><td>Safe</td><td class="num">Stock safety kept</td><td><span class="pill">Met</span></td></tr>
+        <tr><td>Safe</td><td class="num">Stock safety kept</td><td><span class="pill">Met · inspected</span></td></tr>
         <tr><td>Stable</td><td class="num">≥ 100 N</td><td><span class="pill">Met · FoS 4.1</span></td></tr>
         <tr><td>Sturdy trigger</td><td class="num">≥ 10 N</td><td><span class="pill">Met</span></td></tr>
-        <tr><td>Economical</td><td class="num">≤ $40</td><td><span class="pill">Met · $38.64</span></td></tr>
+        <tr><td>Economical</td><td class="num">≤ $40</td><td><span class="pill">$38.64 recorded</span></td></tr>
         <tr><td>Easy to maintain</td><td class="num">&lt; 20 s removal</td><td><span class="pill">Met · 15.9 s</span></td></tr>
         <tr><td>Enduring</td><td class="num">10,400 pulls</td><td><span class="pill dim">Test designed</span></td></tr>
         <tr><td>Easy to use</td><td class="num">UDS ≥ 3.5</td><td><span class="pill dim">Needs user trials</span></td></tr>
       </tbody>
     </table></div>
-    <figure>
-      <img src="img/detach-chart.jpg" alt="Removal times for 15 trials by three team members, all under the 20 second limit, mean 15.93 seconds">
-      <figcaption>Marker removal time, 15 trials by 3 people. All under the 20 s limit.</figcaption>
+    <figure class="chart pa-chart">
+      <p class="flabel">Tool-less marker removal · 15 trials</p>
+      <svg viewBox="0 38 520 262" role="img" aria-labelledby="pa-chart-t pa-chart-d">
+      <title id="pa-chart-t">Tool-less marker removal time, 15 trials</title>
+      <desc id="pa-chart-d">Three team members removed the marker five times each. Times ranged from 13.2 to 18.4 seconds, mean 15.93 seconds, all under the 20 second limit.</desc>
+      <line x1="44" x2="508" y1="246.0" y2="246.0" stroke="#2A2A2A"/><text x="36" y="249.5" fill="#888" font-size="10" text-anchor="end">0</text>
+      <line x1="44" x2="508" y1="200.5" y2="200.5" stroke="#2A2A2A"/><text x="36" y="204.0" fill="#888" font-size="10" text-anchor="end">5</text>
+      <line x1="44" x2="508" y1="155.1" y2="155.1" stroke="#2A2A2A"/><text x="36" y="158.6" fill="#888" font-size="10" text-anchor="end">10</text>
+      <line x1="44" x2="508" y1="109.6" y2="109.6" stroke="#2A2A2A"/><text x="36" y="113.1" fill="#888" font-size="10" text-anchor="end">15</text>
+      <line x1="44" x2="508" y1="64.2" y2="64.2" stroke="#2A2A2A"/><text x="36" y="67.7" fill="#888" font-size="10" text-anchor="end">20</text>
+      <line x1="198.7" x2="198.7" y1="55.1" y2="286" stroke="#2A2A2A" stroke-dasharray="2 4"/>
+      <line x1="353.3" x2="353.3" y1="55.1" y2="286" stroke="#2A2A2A" stroke-dasharray="2 4"/>
+      <rect x="50.0" y="126.0" width="19" height="120.0" rx="3" fill="#8A84E2" fill-opacity="1"/>
+      <text x="59.5" y="121.0" fill="#BCB7F1" font-size="9" text-anchor="middle">13.2</text>
+      <text x="59.5" y="261" fill="#888" font-size="9.5" text-anchor="middle">1</text>
+      <rect x="80.9" y="88.7" width="19" height="157.3" rx="3" fill="#8A84E2" fill-opacity="1"/>
+      <text x="90.4" y="83.7" fill="#BCB7F1" font-size="9" text-anchor="middle">17.3</text>
+      <text x="90.4" y="261" fill="#888" font-size="9.5" text-anchor="middle">2</text>
+      <rect x="111.8" y="84.2" width="19" height="161.8" rx="3" fill="#8A84E2" fill-opacity="1"/>
+      <text x="121.3" y="79.2" fill="#BCB7F1" font-size="9" text-anchor="middle">17.8</text>
+      <text x="121.3" y="261" fill="#888" font-size="9.5" text-anchor="middle">3</text>
+      <rect x="142.8" y="97.8" width="19" height="148.2" rx="3" fill="#8A84E2" fill-opacity="1"/>
+      <text x="152.3" y="92.8" fill="#BCB7F1" font-size="9" text-anchor="middle">16.3</text>
+      <text x="152.3" y="261" fill="#888" font-size="9.5" text-anchor="middle">4</text>
+      <rect x="173.7" y="104.2" width="19" height="141.8" rx="3" fill="#8A84E2" fill-opacity="1"/>
+      <text x="183.2" y="99.2" fill="#BCB7F1" font-size="9" text-anchor="middle">15.6</text>
+      <text x="183.2" y="261" fill="#888" font-size="9.5" text-anchor="middle">5</text>
+      <rect x="204.6" y="110.5" width="19" height="135.5" rx="3" fill="#8A84E2" fill-opacity=".78"/>
+      <text x="214.1" y="105.5" fill="#BCB7F1" font-size="9" text-anchor="middle">14.9</text>
+      <text x="214.1" y="261" fill="#888" font-size="9.5" text-anchor="middle">6</text>
+      <rect x="235.6" y="104.2" width="19" height="141.8" rx="3" fill="#8A84E2" fill-opacity=".78"/>
+      <text x="245.1" y="99.2" fill="#BCB7F1" font-size="9" text-anchor="middle">15.6</text>
+      <text x="245.1" y="261" fill="#888" font-size="9.5" text-anchor="middle">7</text>
+      <rect x="266.5" y="117.8" width="19" height="128.2" rx="3" fill="#8A84E2" fill-opacity=".78"/>
+      <text x="276.0" y="112.8" fill="#BCB7F1" font-size="9" text-anchor="middle">14.1</text>
+      <text x="276.0" y="261" fill="#888" font-size="9.5" text-anchor="middle">8</text>
+      <rect x="297.4" y="98.7" width="19" height="147.3" rx="3" fill="#8A84E2" fill-opacity=".78"/>
+      <text x="306.9" y="93.7" fill="#BCB7F1" font-size="9" text-anchor="middle">16.2</text>
+      <text x="306.9" y="261" fill="#888" font-size="9.5" text-anchor="middle">9</text>
+      <rect x="328.4" y="78.7" width="19" height="167.3" rx="3" fill="#8A84E2" fill-opacity=".78"/>
+      <text x="337.9" y="73.7" fill="#BCB7F1" font-size="9" text-anchor="middle">18.4</text>
+      <text x="337.9" y="261" fill="#888" font-size="9.5" text-anchor="middle">10</text>
+      <rect x="359.3" y="80.5" width="19" height="165.5" rx="3" fill="#8A84E2" fill-opacity=".56"/>
+      <text x="368.8" y="75.5" fill="#BCB7F1" font-size="9" text-anchor="middle">18.2</text>
+      <text x="368.8" y="261" fill="#888" font-size="9.5" text-anchor="middle">11</text>
+      <rect x="390.2" y="108.7" width="19" height="137.3" rx="3" fill="#8A84E2" fill-opacity=".56"/>
+      <text x="399.7" y="103.7" fill="#BCB7F1" font-size="9" text-anchor="middle">15.1</text>
+      <text x="399.7" y="261" fill="#888" font-size="9.5" text-anchor="middle">12</text>
+      <rect x="421.2" y="86.9" width="19" height="159.1" rx="3" fill="#8A84E2" fill-opacity=".56"/>
+      <text x="430.7" y="81.9" fill="#BCB7F1" font-size="9" text-anchor="middle">17.5</text>
+      <text x="430.7" y="261" fill="#888" font-size="9.5" text-anchor="middle">13</text>
+      <rect x="452.1" y="104.2" width="19" height="141.8" rx="3" fill="#8A84E2" fill-opacity=".56"/>
+      <text x="461.6" y="99.2" fill="#BCB7F1" font-size="9" text-anchor="middle">15.6</text>
+      <text x="461.6" y="261" fill="#888" font-size="9.5" text-anchor="middle">14</text>
+      <rect x="483.0" y="126.0" width="19" height="120.0" rx="3" fill="#8A84E2" fill-opacity=".56"/>
+      <text x="492.5" y="121.0" fill="#BCB7F1" font-size="9" text-anchor="middle">13.2</text>
+      <text x="492.5" y="261" fill="#888" font-size="9.5" text-anchor="middle">15</text>
+      <line x1="44" x2="508" y1="64.2" y2="64.2" stroke="#B7D3F2" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="508" y="57.2" fill="#B7D3F2" font-size="10" text-anchor="end">Limit · 20 s</text>
+      <line x1="44" x2="508" y1="101.2" y2="101.2" stroke="#F5F5F5" stroke-opacity=".55" stroke-width="1"/>
+      <line x1="48" x2="64" y1="53.3" y2="53.3" transform="translate(0 -3.5)" stroke="#F5F5F5" stroke-opacity=".55"/><text x="70" y="53.3" fill="#F5F5F5" fill-opacity=".75" font-size="10">Mean · 15.9 s</text>
+      <text x="121.3" y="280" fill="#888" font-size="9.5" text-anchor="middle" letter-spacing=".08em">OPERATOR A</text>
+      <text x="276.0" y="280" fill="#888" font-size="9.5" text-anchor="middle" letter-spacing=".08em">OPERATOR B</text>
+      <text x="430.7" y="280" fill="#888" font-size="9.5" text-anchor="middle" letter-spacing=".08em">OPERATOR C</text>
+      <text x="10" y="146.0" fill="#888" font-size="9.5" transform="rotate(-90 10 146.0)" text-anchor="middle">SECONDS</text>
+      </svg>
+      <figcaption>Three team members removed the marker five times each. Every trial beat the 20 s limit, from 13.2 to 18.4 s.</figcaption>
     </figure>
   </div>
 
   <h2>What's next</h2>
   <ul class="feat">
-    <li>Pitch adjustment, so campers can aim at targets at different heights</li>
+    <li>Pitch adjustment that campers can make themselves. Staff set the tilt head today.</li>
     <li>A spring-returned foot pedal and pulley for fully hands-free firing</li>
     <li>An accelerated fatigue test to 11,000 trigger cycles at 1 Hz</li>
     <li>Usability trials with campers and staff, before the planned handoff to Camp For All in February 2027</li>
@@ -558,9 +624,8 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
   <div class="actions" style="margin-top:0">
     <a class="btn" href="media/parity-aim-final-report.pdf" target="_blank" rel="noopener" data-cursor="cta">Design report (PDF) <span class="arrow">↗</span></a>
     <a class="ghost" href="media/parity-aim-poster.pdf" target="_blank" rel="noopener" data-cursor="cta">Poster <span class="arrow">↗</span></a>
-    <a class="ghost" href="https://drive.google.com/file/d/1q5ITa9UG9zbCmC9W_g7QMxzblco3Ozfd/view" target="_blank" rel="noopener" data-cursor="cta">Demo video <span class="arrow">↗</span></a>
   </div>
-  <p class="cap">The demo video shows an earlier version of the prototype, with different holders for the marker. Built at Rice University's OEDK with guidance from Dr. Heather Bisesti, Dr. Hunter, Dr. Yirui Zhang, and OEDK staff.</p>
+  <p class="cap">Built at Rice University's OEDK with guidance from Dr. Heather Bisesti, Dr. Hunter, Dr. Yirui Zhang, and OEDK staff.</p>
 </section>
 
 </main>
