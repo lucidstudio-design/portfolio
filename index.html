@@ -149,11 +149,6 @@ p { margin: 0 0 14px; max-width: 58ch; }
 @media (max-width: 960px) { .hero { grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; } }
 @media (max-width: 720px) { .hero { grid-template-columns: 1fr; gap: 28px; } .portrait { width: 180px; order: -1; } }
 
-.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.skills div { background: var(--surface); padding: 18px 20px; min-width: 0; }
-.skills b { display: block; font-weight: 600; font-size: 15px; margin-bottom: 2px; }
-.skills span { color: var(--muted); font-size: 14px; }
-@media (max-width: 520px) { .skills { grid-template-columns: 1fr; } }
 
 /* stats */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 8px 0; }
@@ -165,8 +160,6 @@ p { margin: 0 0 14px; max-width: 58ch; }
 .quote { border-left: 2px solid var(--blue); padding-left: 18px; font-size: 17px; color: #dfe6eb; max-width: 60ch; margin: 0; }
 .quote p:last-child { margin-bottom: 0; }
 .hero .lede { font-size: 17px; line-height: 1.7; max-width: none; }
-.skills { grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 720px) { .skills { grid-template-columns: repeat(2, 1fr); } }
 .quote cite { display: block; font: 400 12px/1.5 var(--mono); color: var(--muted); font-style: normal; margin-top: 10px; }
 
 /* Parity Aim: one employer-facing case study */
@@ -181,7 +174,7 @@ button.btn, button.ghost { cursor: pointer; }
 @media (max-width: 860px) { .pa-hero { grid-template-columns: 1fr; gap: 32px; } .pa-team { order: -1; } }
 
 .pv { position: relative; margin-top: 18px; }
-.viewer { position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: radial-gradient(ellipse 70% 60% at 50% 35%, #1a1a22 0%, #08080a 70%); box-shadow: 0 0 60px rgba(138,132,226,.12); }
+.viewer { position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: radial-gradient(ellipse 75% 65% at 50% 35%, #2b2856 0%, #17163a 55%, #0c0c1f 100%); box-shadow: 0 0 60px rgba(138,132,226,.12); }
 .viewer canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; outline: none; }
 .pv-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border: 0; border-radius: 0; background: #000; }
 .pv-hud { position: absolute; left: 18px; bottom: 14px; margin: 0; font: 400 11px/1.4 var(--mono); letter-spacing: .08em; color: var(--muted); pointer-events: none; }
@@ -386,15 +379,6 @@ footer a { text-decoration: none; } footer a:hover { color: var(--blue); }
     </div>
   </div>
 
-  <h2>Skills</h2>
-  <div class="skills">
-    <div><b>Programming</b><span>C, Python, SQL, HTML, CSS, JS</span></div>
-    <div><b>Web &amp; UI/UX</b><span>Web development, interface design</span></div>
-    <div><b>Visual design</b><span>Graphic design, illustration, branding</span></div>
-    <div><b>Global leadership</b><span>Dozens of SDG-aligned initiatives globally</span></div>
-    <div><b>Curricular design</b><span>UNbound's six-month global curriculum</span></div>
-    <div><b>Public speaking</b><span>Keynotes for organizations across the world</span></div>
-  </div>
 </section>
 
 <!-- UNBOUND -->

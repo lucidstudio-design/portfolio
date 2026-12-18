@@ -154,7 +154,7 @@ function start() {
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   scene.add(ground);
-  const grid = new THREE.GridHelper(320, 16, 0x3c3c48, 0x25252d);
+  const grid = new THREE.GridHelper(320, 16, 0x5a55a0, 0x34315f);
   grid.material.transparent = true;
   grid.material.opacity = 0.55;
   grid.position.y = 0.02;
@@ -219,7 +219,7 @@ function start() {
   add(gHead, box(6.4, 3.6, 5, 0.6), 'black', 'head', [0, 98.8, 0]);
   add(gHead, box(8, 1, 6, 0.3), 'dark', 'head', [0, 101.1, 0]);
   add(gHead, cyl(0.55, 0.55, 13, 16), 'dark', 'head', [-8.6, 96.6, 0], [0, 0, THREE.MathUtils.degToRad(72)]);
-  add(gHead, cyl(0.95, 0.95, 4.5, 20), 'black', 'head', [-15.2, 94.6, 0], [0, 0, THREE.MathUtils.degToRad(72)]);
+  add(gHead, cyl(0.95, 0.95, 4.5, 20), 'black', 'head', [-16.92, 99.3, 0], [0, 0, THREE.MathUtils.degToRad(72)]);
 
   // Carrier frame: 37.5 cm board, front and middle uprights
   add(gFrame, box(37.5, 2, 6.2, 0.2), 'wood', 'frame', [10.75, 102.6, 0]);
@@ -228,13 +228,13 @@ function start() {
 
   // Printed cradles and bands
   const AXIS_Y = 123.7;
-  add(gCradle, box(7, 3.2, 7, 0.4), 'pla', 'cradle', [26.5, 120.7, 0]);
+  add(gCradle, box(7, 3.3, 7, 0.4), 'pla', 'cradle', [26.5, 120.77, 0]);
   for (const s of [-1, 1]) add(gCradle, box(7, 4.6, 1.4, 0.3), 'pla', 'cradle', [26.5, 124.6, 2.2 * s]);
   for (const s of [-1, 1]) add(gCradle, box(0.4, 0.4, 9.6), 'band', 'cradle', [26.5, 127.05, 0], [0, 0.72 * s, 0]);
-  add(gCradle, box(5.2, 2.4, 6.4, 0.3), 'pla', 'cradle', [8.5, 115.8, 0]);
+  add(gCradle, box(5.2, 5, 6.4, 0.3), 'pla', 'cradle', [8.5, 117.1, 0]);
   for (const s of [-1, 1]) add(gCradle, box(5.2, 8, 1.1, 0.25), 'pla', 'cradle', [8.5, 121, 2.65 * s]);
-  add(gCradle, box(0.6, 0.35, 6), 'band', 'cradle', [8.5, 127.7, 0]);
-  for (const s of [-1, 1]) add(gCradle, box(0.6, 2.8, 0.35), 'band', 'cradle', [8.5, 126.3, 3.0 * s]);
+  add(gCradle, box(0.6, 0.35, 4.95), 'band', 'cradle', [8.5, 127.15, 0]);
+  for (const s of [-1, 1]) add(gCradle, box(0.6, 3.1, 0.35), 'band', 'cradle', [8.5, 125.75, 2.3 * s]);
   add(gCradle, box(3.4, 2.6, 4.2, 0.3), 'pla', 'cradle', [-7, 104.3, 0]);
   const rearBand = add(gCradle, new THREE.TorusGeometry(1.95, 0.22, 10, 28), 'band', 'cradle', [-7, 107.2, 0], [0, Math.PI / 2, 0]);
   rearBand.castShadow = false;
@@ -342,12 +342,12 @@ function start() {
 
   // Trigger extension: printed clamp + 25.5 cm plywood lever, pivoting at the trigger
   const gLever = group(gMarker);
-  gLever.position.set(-0.5, 117, 0);
+  gLever.position.set(0.45, 116.9, 0);
   const LEVER_REST = 0.5, LEVER_PULL = 0.28;
   gLever.rotation.z = LEVER_REST;
-  add(gLever, box(2.6, 4.2, 2.6, 0.4), 'pla', 'lever', [0, -2.4, 0]);
-  add(gLever, box(2.6, 4.2, 2.6, 0.4), 'pla', 'lever', [0, -2.6, 2.2]);
-  add(gLever, box(1, 25.5, 2.6, 0.3), 'ply', 'lever', [0, -17.4, 4]);
+  add(gLever, box(1.8, 3.2, 1.6, 0.3), 'pla', 'lever', [0, -1.3, 0]);
+  add(gLever, box(2.6, 4.2, 2.2, 0.4), 'pla', 'lever', [0, -2.4, 1.9]);
+  add(gLever, box(1, 25.5, 2.6, 0.3), 'ply', 'lever', [0, -15.4, 4]);
 
   // ---------- explode / assemble ----------
   const EXPLODE = [
