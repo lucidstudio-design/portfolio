@@ -138,6 +138,7 @@ p { margin: 0 0 14px; max-width: 58ch; }
 .car-arrows button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.45); color: var(--fg); font: 400 18px/1 var(--sans); transition: background .35s ease, color .35s ease, border-color .35s ease; }
 .car-arrows button:hover { background: var(--peri); border-color: var(--peri); color: #000; }
 @media (max-width: 560px) { .carousel { aspect-ratio: 4 / 3; } .car-cap { display: none; } }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: center; margin-top: 30px; }
 .contact { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 22px 0 0; font: 400 13px/1.5 var(--mono); color: var(--muted); }
 .contact a { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--line); transition: color .2s, border-color .2s; }
@@ -348,7 +349,7 @@ footer .f-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   <div class="wrap">
     <nav class="tabs" aria-label="Main">
       <div class="nav-l">
-        <a class="emblem" href="#about" aria-label="Home"><svg viewBox="0 0 1932 1932" fill="currentColor" aria-hidden="true"><use href="#emblem-mark"/></svg></a>
+        <a class="emblem" href="#about" aria-label="Home"><svg viewBox="0 0 1932 1932" fill="currentColor" aria-hidden="true"><use href="#emblem-mark"/></svg><span class="sr-only">Home</span></a>
         <span class="navlinks"><a class="link" href="#about" data-tab="about">About</a></span>
       </div>
       <a class="wordmark" href="#about">LUKAH</a>
@@ -358,8 +359,8 @@ footer .f-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
       <a class="link" href="#unbound" data-tab="unbound">UNbound</a>
       </span>
       <span class="socials">
-        <a class="social" href="https://www.instagram.com/lukahvillarreal/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
-        <a class="social" href="https://www.linkedin.com/in/lukah-villarreal" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.6h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v5.49h-4v-4.87c0-1.16-.02-2.66-1.68-2.66-1.68 0-1.94 1.27-1.94 2.58v4.95h-4z"/></svg></a>
+        <a class="social" href="https://www.instagram.com/lukahvillarreal/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span class="sr-only">Instagram</span></a>
+        <a class="social" href="https://www.linkedin.com/in/lukah-villarreal" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.6h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v5.49h-4v-4.87c0-1.16-.02-2.66-1.68-2.66-1.68 0-1.94 1.27-1.94 2.58v4.95h-4z"/></svg><span class="sr-only">LinkedIn</span></a>
       </span>
       </div>
     </nav>
@@ -614,7 +615,7 @@ footer .f-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
     <a class="btn" href="media/parity-aim-final-report.pdf" target="_blank" rel="noopener" data-cursor="cta">Design report (PDF) <span class="arrow">↗</span></a>
     <a class="ghost" href="media/parity-aim-poster.pdf" target="_blank" rel="noopener" data-cursor="cta">Poster <span class="arrow">↗</span></a>
   </div>
-  <p class="cap">Built at Rice University's OEDK with guidance from Dr. Heather Bisesti, Dr. Hunter, Dr. Yirui Zhang, and OEDK staff.</p>
+  <p class="cap">Built at Rice University's OEDK with guidance from Dr. Heather Bisesti, Dr. Deirdre Hunter, Dr. Yirui Zhang, and OEDK staff.</p>
 </section>
 
 </main>
